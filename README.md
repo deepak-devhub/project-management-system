@@ -1254,39 +1254,39 @@ GET /tasks?limit=10&offset=0
 ║                         🖥️  FRONTEND LAYER                                 ║
 ║                        (Next.js + React)                                   ║
 ╠════════════════════════════════════════════════════════════════════════════╣
-║                                                                             ║
-║  ┌─────────────────┐  ┌──────────────────┐  ┌─────────────────┐           ║
-║  │  📝 Login Page  │  │ 👨‍💼 Admin Panel  │  │ 👨‍💻 Developer   │           ║
-║  │                 │  │ • Projects       │  │ • My Tasks      │           ║
-║  │  • Email Input  │  │ • Users          │  │ • Status Updates│           ║
-║  │  • Password     │  │ • Tasks          │  │ • Task Details  │           ║
-║  │  • Sign In Btn  │  │ • Task Creation  │  │ • View Only     │           ║
-║  └────────┬────────┘  └────────┬─────────┘  └────────┬────────┘           ║
+║                                                                            ║
+║  ┌─────────────────┐  ┌──────────────────┐  ┌─────────────────┐            ║
+║  │  📝 Login Page  │  │ 👨‍💼 Admin Panel  │  │ 👨‍💻 Developer   │             ║
+║  │                 │  │ • Projects       │  │ • My Tasks      │            ║
+║  │  • Email Input  │  │ • Users          │  │ • Status Updates│            ║
+║  │  • Password     │  │ • Tasks          │  │ • Task Details  │            ║
+║  │  • Sign In Btn  │  │ • Task Creation  │  │ • View Only     │            ║
+║  └────────┬────────┘  └────────┬─────────┘  └────────┬────────┘            ║
 ║           │                    │                     │                     ║
 ║           └────────────────────┼─────────────────────┘                     ║
 ║                                │                                           ║
-║                    ┌───────────▼────────────┐                             ║
-║                    │   React Components    │                             ║
-║                    │  - Task Cards         │                             ║
-║                    │  - Project Lists      │                             ║
-║                    │  - Forms & Modals     │                             ║
-║                    │  - Custom Hooks       │                             ║
-║                    └───────────┬────────────┘                             ║
+║                    ┌───────────▼────────────┐                              ║
+║                    │   React Components    │                               ║
+║                    │  - Task Cards         │                               ║
+║                    │  - Project Lists      │                               ║
+║                    │  - Forms & Modals     │                               ║
+║                    │  - Custom Hooks       │                               ║
+║                    └───────────┬────────────┘                              ║
 ║                                │                                           ║
-║                    ┌───────────▼────────────┐                             ║
-║                    │   Zustand Store       │                             ║
-║                    │  (Global State)       │                             ║
-║                    │  - Auth State         │                             ║
-║                    │  - User Data          │                             ║
-║                    │  - Project List       │                             ║
-║                    └───────────┬────────────┘                             ║
+║                    ┌───────────▼────────────┐                              ║
+║                    │   Zustand Store       │                               ║
+║                    │  (Global State)       │                               ║
+║                    │  - Auth State         │                               ║
+║                    │  - User Data          │                               ║
+║                    │  - Project List       │                               ║
+║                    └───────────┬────────────┘                              ║
 ║                                │                                           ║
-║                    ┌───────────▼────────────┐                             ║
-║                    │   Axios HTTP Client   │                             ║
-║                    │  + Token Interceptors │                             ║
-║                    │  + Error Handlers     │                             ║
-║                    │  + Auto Refresh       │                             ║
-║                    └───────────┬────────────┘                             ║
+║                    ┌───────────▼────────────┐                              ║
+║                    │   Axios HTTP Client   │                               ║
+║                    │  + Token Interceptors │                               ║
+║                    │  + Error Handlers     │                               ║
+║                    │  + Auto Refresh       │                               ║
+║                    └───────────┬────────────┘                              ║
 ║                                │                                           ║
 ╚════════════════════════════════╪════════════════════════════════════════════╝
                                 │
@@ -1297,88 +1297,88 @@ GET /tasks?limit=10&offset=0
                     ╚════════════╤═════════════╝
                                 │
 ╔════════════════════════════════▼═════════════════════════════════════════════╗
-║                         🔌 API GATEWAY LAYER                                 ║
-║                        (FastAPI)                                            ║
+║                         🔌 API GATEWAY LAYER                                  ║
+║                        (FastAPI)                                             ║
 ╠════════════════════════════════════════════════════════════════════════════╣
-║                                                                             ║
-║              ┌───────────────────────────────────────┐                     ║
-║              │   🔒 CORS Middleware                  │                     ║
-║              │   • Allow origin validation           │                     ║
-║              │   • Handle preflight requests         │                     ║
-║              └──────────────┬────────────────────────┘                     ║
-║                             │                                              ║
-║              ┌──────────────▼─────────────────────┐                       ║
-║              │   📋 Request Logging Middleware    │                       ║
-║              │   • Log all requests               │                       ║
-║              │   • Track response times           │                       ║
-║              │   • Generate request IDs           │                       ║
-║              └──────────────┬─────────────────────┘                       ║
-║                             │                                              ║
-║              ┌──────────────▼─────────────────────┐                       ║
-║              │  🔐 JWT Token Validation           │                       ║
-║              │  • Verify signature                │                       ║
-║              │  • Check expiration                │                       ║
-║              │  • Extract user info               │                       ║
-║              └──────────────┬─────────────────────┘                       ║
-║                             │                                              ║
-║              ┌──────────────▼─────────────────────┐                       ║
-║              │   📍 Route Dispatcher              │                       ║
-║              │   • /auth/login                    │                       ║
-║              │   • /users, /projects, /tasks      │                       ║
-║              └──────────────┬─────────────────────┘                       ║
-║                             │                                              ║
+║                                                                              ║
+║              ┌───────────────────────────────────────┐                       ║
+║              │   🔒 CORS Middleware                  │                        ║
+║              │   • Allow origin validation           │                       ║
+║              │   • Handle preflight requests         │                       ║
+║              └──────────────┬────────────────────────┘                       ║
+║                             │                                                ║
+║              ┌──────────────▼─────────────────────┐                          ║
+║              │   📋 Request Logging Middleware    │                           ║
+║              │   • Log all requests               │                          ║
+║              │   • Track response times           │                          ║
+║              │   • Generate request IDs           │                          ║
+║              └──────────────┬─────────────────────┘                          ║
+║                             │                                                ║
+║              ┌──────────────▼─────────────────────┐                          ║
+║              │  🔐 JWT Token Validation           │                           ║
+║              │  • Verify signature                │                          ║
+║              │  • Check expiration                │                          ║
+║              │  • Extract user info               │                          ║
+║              └──────────────┬─────────────────────┘                          ║
+║                             │                                                ║
+║              ┌──────────────▼─────────────────────┐                          ║
+║              │   📍 Route Dispatcher              │                           ║
+║              │   • /auth/login                    │                          ║
+║              │   • /users, /projects, /tasks      │                          ║
+║              └──────────────┬─────────────────────┘                          ║
+║                             │                                                ║
 ╚════════════════════════════════╪═════════════════════════════════════════════╝
                                 │
 ╔════════════════════════════════▼═════════════════════════════════════════════╗
 ║               🏗️  BACKEND LAYERED ARCHITECTURE                               ║
-║                     (Clean Architecture)                                    ║
+║                     (Clean Architecture)                                     ║
 ╠════════════════════════════════════════════════════════════════════════════╣
-║                                                                             ║
-║  ┌─────────────────────────────────────────────────────────────────────┐  ║
-║  │              📍 ROUTE HANDLERS (HTTP Layer)                         │  ║
-║  │  ┌─────────────┐ ┌──────────────┐ ┌──────────────┐ ┌────────────┐ │  ║
-║  │  │  /auth      │ │  /users      │ │  /projects   │ │  /tasks    │ │  ║
-║  │  │ POST login  │ │ GET list     │ │ POST create  │ │ GET filter │ │  ║
-║  │  │ POST refresh│ │ POST create  │ │ PUT update   │ │ POST create│ │  ║
-║  │  │ POST logout │ │ GET me       │ │ DELETE       │ │ PUT update │ │  ║
-║  │  └─────────────┘ └──────────────┘ └──────────────┘ └────────────┘ │  ║
-║  └─────────────────────────────────┬──────────────────────────────────┘  ║
-║                                    │                                      ║
-║  ┌─────────────────────────────────▼──────────────────────────────────┐  ║
-║  │              💼 SERVICE LAYER (Business Logic)                     │  ║
-║  │  ┌─────────────┐ ┌──────────────┐ ┌──────────────┐ ┌────────────┐ │  ║
-║  │  │ AuthService │ │ UserService  │ │ProjectService│ │TaskService │ │  ║
-║  │  │             │ │              │ │              │ │            │ │  ║
-║  │  │ • Login     │ │ • Hash pwd   │ │ • Validate   │ │ • Filter   │ │  ║
-║  │  │ • Token gen │ │ • Validate   │ │ • Check auth │ │ • Assign   │ │  ║
-║  │  │ • Refresh   │ │ • Create usr │ │ • Create     │ │ • Update   │ │  ║
-║  │  └─────────────┘ └──────────────┘ └──────────────┘ └────────────┘ │  ║
-║  └─────────────────────────────────┬──────────────────────────────────┘  ║
-║                                    │                                      ║
-║  ┌─────────────────────────────────▼──────────────────────────────────┐  ║
-║  │            📦 REPOSITORY LAYER (Data Access)                       │  ║
-║  │  ┌─────────────┐ ┌──────────────┐ ┌──────────────┐ ┌────────────┐ │  ║
-║  │  │ UserRepo    │ │ ProjectRepo  │ │ TaskRepo     │ │TokenRepo   │ │  ║
-║  │  │             │ │              │ │              │ │            │ │  ║
-║  │  │ • find_by_  │ │ • get_all    │ │ • find_by    │ │ • create   │ │  ║
-║  │  │   email     │ │ • create     │ │ • filter     │ │ • revoke   │ │  ║
-║  │  │ • create    │ │ • update     │ │ • paginate   │ │ • cleanup  │ │  ║
-║  │  │ • update    │ │ • delete     │ │ • create     │ │            │ │  ║
-║  │  └─────────────┘ └──────────────┘ └──────────────┘ └────────────┘ │  ║
-║  └─────────────────────────────────┬──────────────────────────────────┘  ║
-║                                    │                                      ║
-║  ┌─────────────────────────────────▼──────────────────────────────────┐  ║
-║  │              🗂️  MODEL LAYER (ORM - SQLAlchemy)                    │  ║
-║  │  ┌─────────────┐ ┌──────────────┐ ┌──────────────┐ ┌────────────┐ │  ║
-║  │  │ User Model  │ │ ProjectModel │ │ TaskModel    │ │TokenModel  │ │  ║
-║  │  │             │ │              │ │              │ │            │ │  ║
-║  │  │ • id, name  │ │ • id, name   │ │ • id, title  │ │ • id, token│ │  ║
-║  │  │ • email     │ │ • created_by │ │ • status     │ │ • user_id  │ │  ║
-║  │  │ • role      │ │ • created_at │ │ • project_id │ │ • expires  │ │  ║
-║  │  │ • password  │ │ • Rels       │ │ • assigned_to│ │ • is_revok │ │  ║
-║  │  └─────────────┘ └──────────────┘ └──────────────┘ └────────────┘ │  ║
-║  └─────────────────────────────────┬──────────────────────────────────┘  ║
-║                                    │                                      ║
+║                                                                              ║
+║  ┌─────────────────────────────────────────────────────────────────────┐     ║
+║  │              📍 ROUTE HANDLERS (HTTP Layer)                         │      ║
+║  │  ┌─────────────┐ ┌──────────────┐ ┌──────────────┐ ┌────────────┐ │       ║
+║  │  │  /auth      │ │  /users      │ │  /projects   │ │  /tasks    │ │       ║
+║  │  │ POST login  │ │ GET list     │ │ POST create  │ │ GET filter │ │       ║
+║  │  │ POST refresh│ │ POST create  │ │ PUT update   │ │ POST create│ │       ║
+║  │  │ POST logout │ │ GET me       │ │ DELETE       │ │ PUT update │ │       ║
+║  │  └─────────────┘ └──────────────┘ └──────────────┘ └────────────┘ │       ║
+║  └─────────────────────────────────┬──────────────────────────────────┘      ║
+║                                    │                                         ║
+║  ┌─────────────────────────────────▼──────────────────────────────────┐      ║
+║  │              💼 SERVICE LAYER (Business Logic)                     │       ║
+║  │  ┌─────────────┐ ┌──────────────┐ ┌──────────────┐ ┌────────────┐ │       ║
+║  │  │ AuthService │ │ UserService  │ │ProjectService│ │TaskService │ │       ║
+║  │  │             │ │              │ │              │ │            │ │       ║
+║  │  │ • Login     │ │ • Hash pwd   │ │ • Validate   │ │ • Filter   │ │       ║
+║  │  │ • Token gen │ │ • Validate   │ │ • Check auth │ │ • Assign   │ │       ║
+║  │  │ • Refresh   │ │ • Create usr │ │ • Create     │ │ • Update   │ │       ║
+║  │  └─────────────┘ └──────────────┘ └──────────────┘ └────────────┘ │       ║
+║  └─────────────────────────────────┬──────────────────────────────────┘      ║
+║                                    │                                         ║
+║  ┌─────────────────────────────────▼──────────────────────────────────┐      ║
+║  │            📦 REPOSITORY LAYER (Data Access)                       │       ║
+║  │  ┌─────────────┐ ┌──────────────┐ ┌──────────────┐ ┌────────────┐ │       ║
+║  │  │ UserRepo    │ │ ProjectRepo  │ │ TaskRepo     │ │TokenRepo   │ │       ║
+║  │  │             │ │              │ │              │ │            │ │       ║
+║  │  │ • find_by_  │ │ • get_all    │ │ • find_by    │ │ • create   │ │       ║
+║  │  │   email     │ │ • create     │ │ • filter     │ │ • revoke   │ │       ║
+║  │  │ • create    │ │ • update     │ │ • paginate   │ │ • cleanup  │ │       ║
+║  │  │ • update    │ │ • delete     │ │ • create     │ │            │ │       ║
+║  │  └─────────────┘ └──────────────┘ └──────────────┘ └────────────┘ │       ║
+║  └─────────────────────────────────┬──────────────────────────────────┘      ║
+║                                    │                                         ║
+║  ┌─────────────────────────────────▼──────────────────────────────────┐      ║
+║  │              🗂️  MODEL LAYER (ORM - SQLAlchemy)                    │      ║
+║  │  ┌─────────────┐ ┌──────────────┐ ┌──────────────┐ ┌────────────┐ │       ║
+║  │  │ User Model  │ │ ProjectModel │ │ TaskModel    │ │TokenModel  │ │       ║
+║  │  │             │ │              │ │              │ │            │ │       ║
+║  │  │ • id, name  │ │ • id, name   │ │ • id, title  │ │ • id, token│ │       ║
+║  │  │ • email     │ │ • created_by │ │ • status     │ │ • user_id  │ │       ║
+║  │  │ • role      │ │ • created_at │ │ • project_id │ │ • expires  │ │       ║
+║  │  │ • password  │ │ • Rels       │ │ • assigned_to│ │ • is_revok │ │       ║
+║  │  └─────────────┘ └──────────────┘ └──────────────┘ └────────────┘ │       ║
+║  └─────────────────────────────────┬──────────────────────────────────┘      ║
+║                                    │                                         ║
 ╚════════════════════════════════════╪═════════════════════════════════════╝
                                     │
                         ╔═══════════▼════════════╗
@@ -1388,40 +1388,40 @@ GET /tasks?limit=10&offset=0
                         ╚═══════════╤════════════╝
                                     │
 ╔═══════════════════════════════════▼═════════════════════════════════════════╗
-║                       💾 DATABASE LAYER                                     ║
-║                    PostgreSQL 15                                           ║
+║                       💾 DATABASE LAYER                                      ║
+║                    PostgreSQL 15                                            ║
 ╠════════════════════════════════════════════════════════════════════════════╣
-║                                                                            ║
-║  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐ ║
-║  │   📋 Users   │  │ 📁 Projects  │  │  ✅ Tasks    │  │ 🔑 Tokens    │ ║
-║  │              │  │              │  │              │  │              │ ║
-║  │ • id (PK)    │  │ • id (PK)    │  │ • id (PK)    │  │ • id (PK)    │ ║
-║  │ • name       │  │ • name       │  │ • title      │  │ • user_id    │ ║
-║  │ • email      │  │ • description│  │ • status     │  │ • token      │ ║
-║  │ • role       │  │ • created_by │  │ • project_id │  │ • is_revoked │ ║
-║  │ • password   │  │ • created_at │  │ • assigned_to│  │ • expires_at │ ║
-║  │ • created_at │  │ • updated_at │  │ • due_date   │  │ • created_at │ ║
-║  │ • updated_at │  │              │  │ • created_at │  │              │ ║
-║  │              │  │              │  │ • updated_at │  │              │ ║
-║  │ Indexes:     │  │ Indexes:     │  │ Indexes:     │  │ Indexes:     │ ║
-║  │ • PK         │  │ • PK         │  │ • PK         │  │ • PK         │ ║
-║  │ • email      │  │ • name       │  │ • status     │  │ • user_id    │ ║
-║  │              │  │ • created_by │  │ • project_id │  │ • token      │ ║
-║  │              │  │              │  │ • assigned_to│  │              │ ║
-║  │              │  │              │  │ • Composite  │  │              │ ║
-║  └──────────────┘  └──────────────┘  └──────────────┘  └──────────────┘ ║
-║                                                                            ║
-║  Relationships:                                                            ║
-║  ├── Users (1) ──→ (N) Projects       [created_by FK]                     ║
-║  ├── Users (1) ──→ (N) Tasks          [assigned_to FK]                    ║
-║  ├── Projects (1) ──→ (N) Tasks       [project_id FK]                     ║
-║  └── Users (1) ──→ (N) RefreshTokens  [user_id FK]                        ║
-║                                                                            ║
-║  Constraints:                                                              ║
-║  ├── ON DELETE CASCADE: User deletion → Projects/Tokens deleted           ║
-║  ├── ON DELETE CASCADE: Project deletion → Tasks deleted                  ║
-║  └── ON DELETE SET NULL: User deletion → Task.assigned_to = NULL          ║
-║                                                                            ║
+║                                                                             ║
+║  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐     ║
+║  │   📋 Users   │  │ 📁 Projects  │  │  ✅ Tasks    │  │ 🔑 Tokens    │         ║
+║  │              │  │              │  │              │  │              │     ║
+║  │ • id (PK)    │  │ • id (PK)    │  │ • id (PK)    │  │ • id (PK)    │     ║
+║  │ • name       │  │ • name       │  │ • title      │  │ • user_id    │     ║
+║  │ • email      │  │ • description│  │ • status     │  │ • token      │     ║
+║  │ • role       │  │ • created_by │  │ • project_id │  │ • is_revoked │     ║
+║  │ • password   │  │ • created_at │  │ • assigned_to│  │ • expires_at │     ║
+║  │ • created_at │  │ • updated_at │  │ • due_date   │  │ • created_at │     ║
+║  │ • updated_at │  │              │  │ • created_at │  │              │     ║
+║  │              │  │              │  │ • updated_at │  │              │     ║
+║  │ Indexes:     │  │ Indexes:     │  │ Indexes:     │  │ Indexes:     │     ║
+║  │ • PK         │  │ • PK         │  │ • PK         │  │ • PK         │     ║
+║  │ • email      │  │ • name       │  │ • status     │  │ • user_id    │     ║
+║  │              │  │ • created_by │  │ • project_id │  │ • token      │     ║
+║  │              │  │              │  │ • assigned_to│  │              │     ║
+║  │              │  │              │  │ • Composite  │  │              │     ║
+║  └──────────────┘  └──────────────┘  └──────────────┘  └──────────────┘     ║
+║                                                                             ║
+║  Relationships:                                                             ║
+║  ├── Users (1) ──→ (N) Projects       [created_by FK]                       ║
+║  ├── Users (1) ──→ (N) Tasks          [assigned_to FK]                      ║
+║  ├── Projects (1) ──→ (N) Tasks       [project_id FK]                       ║
+║  └── Users (1) ──→ (N) RefreshTokens  [user_id FK]                          ║
+║                                                                             ║
+║  Constraints:                                                               ║
+║  ├── ON DELETE CASCADE: User deletion → Projects/Tokens deleted             ║
+║  ├── ON DELETE CASCADE: Project deletion → Tasks deleted                    ║
+║  └── ON DELETE SET NULL: User deletion → Task.assigned_to = NULL            ║
+║                                                                             ║
 ╚════════════════════════════════════════════════════════════════════════════╝
 ```
 
@@ -2363,15 +2363,4 @@ Email:    admin@pms.com
 Password: Admin@123
 ```
 
-### Production Deployment Checklist
 
-- [ ] Set `ENVIRONMENT=production`
-- [ ] Generate strong `SECRET_KEY` (32+ chars)
-- [ ] Update `BACKEND_CORS_ORIGINS`
-- [ ] Use external PostgreSQL
-- [ ] Enable HTTPS
-- [ ] Setup logging aggregation
-- [ ] Configure backups
-- [ ] Deploy frontend to CDN
-
----
